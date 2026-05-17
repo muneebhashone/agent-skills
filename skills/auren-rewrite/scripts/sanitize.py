@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Source: auren-content/lib/generation/text-sanitize.ts
-# (Same as auren/content-pipeline/scripts/sanitize.py; copied so the
-#  rewrite skill ships independently.)
+# (Same as skills/auren-content-pipeline/scripts/sanitize.py; copied so
+#  the rewrite skill ships independently.)
 """Belt-and-suspenders cleanup after the LLM writer step.
 
 Reads JSON from stdin:

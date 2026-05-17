@@ -13,7 +13,7 @@ This is the same writer prompt as in `auren-content-pipeline/references/prompts/
 - `storyBankEntry = null` (no source-material block)
 - `signals` = output of optional research step (or `[]`)
 
-Refer to the full writer prompt + sub-block formatters in the content-pipeline skill at `auren/content-pipeline/references/prompts/writer.md`. The system and user messages are byte-identical; only the slot fields differ.
+Refer to the full writer prompt + sub-block formatters in the content-pipeline skill at `skills/auren-content-pipeline/references/prompts/writer.md`. The system and user messages are byte-identical; only the slot fields differ.
 
 ## Quick summary of what differs from content-pipeline
 
@@ -31,4 +31,4 @@ Everything else (system message, output schema, banned vocab/patterns, register 
 
 ## Writer prompt — full text (for self-containment)
 
-The full writer system + user prompt (verbatim) lives in [`../../../content-pipeline/references/prompts/writer.md`](../../../content-pipeline/references/prompts/writer.md). The rewrite skill MAY follow that link, or — for total isolation — copy the file into this directory. The auren-rewrite skill is designed to operate even without auren-content-pipeline installed; if you need a self-contained copy, drop the content-pipeline file's contents here verbatim.
+The full writer system + user prompt (verbatim) lives in [`../../../auren-content-pipeline/references/prompts/writer.md`](../../../auren-content-pipeline/references/prompts/writer.md) (sibling-skill relative path). The rewrite skill MAY follow that link, or — for total isolation — copy the file into this directory. The auren-rewrite skill is designed to operate even without auren-content-pipeline installed; if you need a self-contained copy, drop the content-pipeline file's contents here verbatim.
