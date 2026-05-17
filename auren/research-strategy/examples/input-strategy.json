@@ -1,0 +1,65 @@
+{
+  "isoWeek": "2026-W21",
+  "region": "North America",
+  "icp": "Series-A SaaS founders, 10-50 engineers, post-PMF, scaling AI features",
+  "services": ["AI integration sprints", "MLOps audits", "Agent prototyping"],
+  "brandPillars": "Operator-grade, evidence-led, anti-hype. We do the boring work AI consultancies skip.",
+  "antiGoals": "No AI utopia talk. No vague \"AI transformation\". No politics.",
+  "voiceGlobal": "Direct. Specific. Numbers over adjectives. We've shipped, we'll tell you what broke.",
+  "activeGoal": {
+    "objective": "Book 12 discovery calls with Series-A founders in Q2",
+    "narrative": "We're moving up-market from $5k retainers to $40k engagements; we need founders who feel the pain of stalled AI features.",
+    "successMetrics": "12 booked calls, 4 SQLs, 1 closed-won by end of June"
+  },
+  "brief": {
+    "focus": "Show the specific, gross plumbing failures that stall AI features in production — and how we fix them in a sprint.",
+    "targetSegment": "Series-A founders whose AI feature shipped to alpha and then froze",
+    "notes": "- lead with the 'works in demo, dies in prod' moment\n- use the 11d → 14h onboarding rewrite\n- avoid generic 'AI hype' takes\n- one Reddit post in r/SaaS about the actual debugging arc"
+  },
+  "personas": [
+    {
+      "id": 1,
+      "name": "Maya",
+      "role": "Co-founder & technical lead",
+      "voiceProfileMd": "Dry, technical, low ego. Quotes log lines, not buzzwords. Reads as a senior engineer who's tired of demos that don't survive Monday morning. Uses 'shipped', 'broke', 'reverted'.",
+      "platforms": ["x", "linkedin"],
+      "cadence": { "x": 3, "linkedin": 2 },
+      "subreddits": ["r/SaaS", "r/MachineLearning", "r/ExperiencedDevs"]
+    },
+    {
+      "id": 2,
+      "name": "Devon",
+      "role": "Founding consultant",
+      "voiceProfileMd": "Operator-conversational. Tells the story of the client engagement. Specific company sizes, specific dollar amounts. Never pitches.",
+      "platforms": ["linkedin", "reddit"],
+      "cadence": { "linkedin": 2, "reddit": 1 },
+      "subreddits": ["r/SaaS", "r/Entrepreneur"]
+    }
+  ],
+  "signals": [
+    { "id": 1, "summary": "Anthropic released a Claude Code feature this Tuesday that caches MCP server responses across sessions; early users report 30-40% lower token cost on repeated workflows.", "sourceUrl": "https://example.com/anthropic-blog", "kind": "trend" },
+    { "id": 2, "summary": "VC-backed agency 'Foundry-AI' announced $4M seed Monday positioning as 'turnkey enterprise AI'; their landing page leads with logos, no case studies.", "sourceUrl": "https://example.com/foundry-news", "kind": "competitor" },
+    { "id": 3, "summary": "Sequoia's Bryan Schreier posted on X yesterday: 'Most AI features at Series-A get to 70% accuracy and stall. The last 30% costs more than the first 70.' 8k impressions.", "sourceUrl": "https://x.com/example", "kind": "trend" },
+    { "id": 4, "summary": "OpenAI shipped the GPT-5.5 fine-tuning API last Thursday; pricing starts at $25/M tokens, half of GPT-5.", "sourceUrl": "https://example.com/openai", "kind": "news" }
+  ],
+  "performancePatterns": "Posts that quote specific log lines or % numbers from real client engagements outperform abstract \"AI tips\" 3-4x. Reddit posts framed as honest debugging stories pulled real DMs; LinkedIn 'big idea' posts stalled.",
+  "contentMix": { "research": 4, "story": 2, "fun": 1, "opinion": 1 },
+  "storyBank": [
+    {
+      "id": 1,
+      "kind": "story",
+      "title": "11 days to 14 hours, but the demo lied to us first",
+      "body": "Client onboarding was running 11 days end-to-end. We wrote an agentic workflow that cut it to 14 hours. The catch: the demo we built for them on day 3 used a cached dataset and ran in 8 minutes. They were ready to ship that night. We spent a week unwinding the cache assumption before we shipped for real.",
+      "tags": ["agentic", "onboarding", "production", "demo-vs-prod"],
+      "personaId": 2
+    },
+    {
+      "id": 2,
+      "kind": "hot_take",
+      "title": "Most 'AI consultancies' don't run their own prompts in prod",
+      "body": "If a firm bills $40k/mo and you ask to see their internal LLM monitoring dashboard, half of them go quiet. They write prompts; they don't run them.",
+      "tags": ["consultancy", "ai-hype", "ops"],
+      "personaId": null
+    }
+  ]
+}

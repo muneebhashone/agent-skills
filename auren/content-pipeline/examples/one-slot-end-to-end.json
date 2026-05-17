@@ -1,0 +1,77 @@
+{
+  "input": {
+    "persona_id": 1,
+    "platform": "linkedin",
+    "scheduled_for": "2026-05-19T08:30:00-05:00",
+    "content_type": "research",
+    "persona": {
+      "name": "Maya",
+      "role": "Co-founder & technical lead",
+      "voiceProfileMd": "Dry, technical, low ego. Quotes log lines, not buzzwords. Reads as a senior engineer tired of demos that don't survive Monday morning.",
+      "dos": "Quote log lines. Cite specific durations. First-person plural for client work.",
+      "donts": "No motivational openers. No 'excited to announce'. No buzzwords.",
+      "samplePhrases": "We shipped Tuesday. Reverted Wednesday. The fix landed Thursday at 4am.",
+      "casualness": 50
+    },
+    "brandVoiceGlobal": "Direct. Specific. Numbers over adjectives.",
+    "weekTheme": "Demo vs. prod: the boring gap that stalls every Series-A AI feature.",
+    "theme": "Sequoia's 70%-stalls-at-Series-A observation, evidence-led",
+    "hookAngle": "Quote the Schreier line, then back it with a concrete client number",
+    "whyThisSlot": "LinkedIn Tue 8:30 is the founder-feed sweet spot.",
+    "signals": [
+      {
+        "id": 3,
+        "summary": "Sequoia's Bryan Schreier posted on X yesterday: 'Most AI features at Series-A get to 70% accuracy and stall. The last 30% costs more than the first 70.' 8k impressions.",
+        "sourceUrl": "https://x.com/example"
+      }
+    ],
+    "storyBankEntry": null,
+    "topPerformers": null,
+    "personaName": "Maya",
+    "goalObjective": "Book 12 discovery calls with Series-A founders in Q2",
+    "topPerformersSummary": null
+  },
+  "register_for_writer": {
+    "effective": 35,
+    "contractions": "natural",
+    "fragmentsAllowed": true,
+    "conjunctionStartsAllowed": true,
+    "commaSplicesAllowed": false,
+    "slang": "minimal",
+    "fleschTarget": 55,
+    "avgSentenceLen": 20
+  },
+  "writer_output_example": {
+    "hook": "Bryan Schreier posted yesterday: 'Most AI features at Series-A get to 70% and stall. The last 30% costs more than the first 70.'",
+    "title": "",
+    "body": "We've watched it happen on three engagements this quarter.\n\nAt 70% you have a demo that wins the all-hands. At 90% you have a feature that survives a Monday morning. The work between is mostly plumbing, not modeling: eval harnesses, traffic shadowing, fallback paths, the boring stuff a generalist agency skips.\n\nIf your AI feature shipped in alpha and froze, the last 30% is what's missing. We help teams cross it in a sprint.",
+    "hashtags": ["#aiengineering", "#seriesa"],
+    "image_prompt": "",
+    "used_signal_ids": [3]
+  },
+  "hook_critic_output_example": {
+    "alt_hooks": [
+      { "hook": "The last 30% of an AI feature costs more than the first 70%. We've watched it three times this quarter.", "reasoning": "Inverts the Schreier framing into our own observation; concrete count anchors it." },
+      { "hook": "Your AI feature shipped to alpha and stalled. The reason is not the model.", "reasoning": "Direct address; promises a specific diagnosis the founder is already searching for." }
+    ]
+  },
+  "polish_output_example": {
+    "hook": "Bryan Schreier posted yesterday: 'Most AI features at Series-A get to 70% and stall. The last 30% costs more than the first 70.'",
+    "title": "",
+    "body": "We've watched it happen on three engagements this quarter.\n\nAt 70% you have a demo that wins the all-hands. At 90% you have a feature that survives a Monday morning. The work between is mostly plumbing, not modeling: eval harnesses, traffic shadowing, fallback paths, the boring stuff a generalist agency skips.\n\nIf your AI feature shipped in alpha and froze, the last 30% is what's missing. We help teams cross it in a sprint.",
+    "hashtags": ["#aiengineering", "#seriesa"]
+  },
+  "rationale_output_example": {
+    "hookStrategy": "Lead with a respected VC's framing; co-signs the angle before we contribute operator detail.",
+    "audience": "Series-A founders whose AI feature shipped to alpha and froze.",
+    "slotReasoning": "Tuesday 8:30am Eastern is the LinkedIn founder-feed peak; a concrete quote stops the scroll.",
+    "viralityLever": "A known authority's framing + a specific operator counter-point ('three engagements this quarter').",
+    "expectedOutcome": "3-5 inbound DMs from founders matching the 70% stall pattern.",
+    "citations": [
+      { "claim_key": "hookStrategy", "claim": "Schreier post drove 8k impressions", "source_kind": "signal", "source_id": 3 },
+      { "claim_key": "audience", "claim": "ICP from persona profile", "source_kind": "persona", "source_id": 1 },
+      { "claim_key": "viralityLever", "claim": "Co-sign + counter-point pattern", "source_kind": "signal", "source_id": 3 },
+      { "claim_key": "slotReasoning", "claim": "LinkedIn Tue 8:30 founder-feed pattern", "source_kind": "performance", "source_id": null }
+    ]
+  }
+}

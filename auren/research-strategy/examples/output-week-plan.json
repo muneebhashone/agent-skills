@@ -1,0 +1,95 @@
+{
+  "week_theme": "Demo vs. prod: the boring gap that stalls every Series-A AI feature.",
+  "reasoning": "The active goal needs founders who feel the alpha-to-prod stall. Maya's technical-narrator voice carries the research and story slots; Devon's operator voice owns LinkedIn opinion and the Reddit debugging post. Mix follows the 50/20/15/15 default scaled to 8 slots. Performance digest says specific log-line / %-number posts outperform abstract takes 3-4x — so research slots cite signals by name and signal_ids are populated.",
+  "slots": [
+    {
+      "persona_id": 1,
+      "platform": "linkedin",
+      "scheduled_for": "2026-05-19T08:30:00-05:00",
+      "content_type": "research",
+      "story_bank_id": null,
+      "theme": "Sequoia's 70%-stalls-at-Series-A observation, evidence-led",
+      "hook_angle": "Quote the Schreier line, then back it with a concrete client number",
+      "why_this_slot": "LinkedIn Tue 8:30 is the founder-feed sweet spot; lead the week with the framing other people already know.",
+      "signal_ids": [3]
+    },
+    {
+      "persona_id": 1,
+      "platform": "x",
+      "scheduled_for": "2026-05-19T16:45:00-05:00",
+      "content_type": "research",
+      "story_bank_id": null,
+      "theme": "GPT-5.5 fine-tuning prices vs. the math of caching",
+      "hook_angle": "Half-priced fine-tuning vs. the Claude MCP cache; what actually moves total cost",
+      "why_this_slot": "X late-afternoon engineering audience; both signals are <72h old.",
+      "signal_ids": [1, 4]
+    },
+    {
+      "persona_id": 2,
+      "platform": "linkedin",
+      "scheduled_for": "2026-05-20T12:15:00-05:00",
+      "content_type": "story",
+      "story_bank_id": 1,
+      "theme": "The 8-minute demo that lied to us",
+      "hook_angle": "Open in the moment the client was ready to ship the cache",
+      "why_this_slot": "LinkedIn lunch slot — story format, scannable, founder-targeted.",
+      "signal_ids": []
+    },
+    {
+      "persona_id": 1,
+      "platform": "x",
+      "scheduled_for": "2026-05-21T09:00:00-05:00",
+      "content_type": "research",
+      "story_bank_id": null,
+      "theme": "Foundry-AI's case-study-free launch",
+      "hook_angle": "$4M seed with zero case studies; what that signals to a Series-A buyer",
+      "why_this_slot": "X morning. Competitor signal, fresh from Monday.",
+      "signal_ids": [2]
+    },
+    {
+      "persona_id": 2,
+      "platform": "reddit",
+      "scheduled_for": "2026-05-21T07:30:00-05:00",
+      "subreddit": "r/SaaS",
+      "content_type": "story",
+      "story_bank_id": 1,
+      "theme": "Debugging the cache assumption that almost shipped",
+      "hook_angle": "Reddit-native: 'spent a week unwinding a cache assumption — write-up' (not a hook, a tldr)",
+      "why_this_slot": "Reddit weekday 7:30 EST peak; r/SaaS likes honest dev arcs.",
+      "signal_ids": []
+    },
+    {
+      "persona_id": 1,
+      "platform": "x",
+      "scheduled_for": "2026-05-22T08:30:00-05:00",
+      "content_type": "fun",
+      "story_bank_id": null,
+      "theme": "The font on a cached dashboard never changes",
+      "hook_angle": "Light observation about how you can spot a cached metric in 2 seconds",
+      "why_this_slot": "Thursday morning, light beat between heavier posts.",
+      "signal_ids": []
+    },
+    {
+      "persona_id": 1,
+      "platform": "linkedin",
+      "scheduled_for": "2026-05-22T12:30:00-05:00",
+      "content_type": "research",
+      "story_bank_id": null,
+      "theme": "Claude MCP cache: who actually saves 30-40%",
+      "hook_angle": "Specific workflow shape that benefits; specific one that doesn't",
+      "why_this_slot": "LinkedIn lunch, technical-narrator post on a fresh tooling release.",
+      "signal_ids": [1]
+    },
+    {
+      "persona_id": 2,
+      "platform": "linkedin",
+      "scheduled_for": "2026-05-23T09:00:00-05:00",
+      "content_type": "opinion",
+      "story_bank_id": 2,
+      "theme": "Most AI consultancies don't run their own prompts in prod",
+      "hook_angle": "Punch up at the agency cliche; specifically about LLM monitoring",
+      "why_this_slot": "Friday LinkedIn — contrarian takes on industry practice land here.",
+      "signal_ids": []
+    }
+  ]
+}

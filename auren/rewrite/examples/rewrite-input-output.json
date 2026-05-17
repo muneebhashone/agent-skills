@@ -1,0 +1,72 @@
+{
+  "input": {
+    "dump": "ok so we just shipped the agentic onboarding workflow for [client]. 11 days down to 14 hours. the catch nobody talks about: the demo we showed them on day 3 ran in 8 mins flat because we'd cached half the dataset. they were ready to ship that night. we spent a week unwinding the cache assumption before we shipped for real. demo-to-prod gap is the actual work. modeling is the easy part.",
+    "persona": {
+      "name": "Maya",
+      "role": "Co-founder & technical lead",
+      "voiceProfileMd": "Dry, technical, low ego. Quotes log lines. Reads as a senior engineer tired of demos that don't survive Monday morning.",
+      "dos": "Quote specific durations. First-person plural for client work. No emojis.",
+      "donts": "No motivational openers. No 'excited to announce'. No buzzwords. No engagement-bait closers.",
+      "samplePhrases": "We shipped Tuesday. Reverted Wednesday. The fix landed Thursday at 4am.",
+      "casualness": 55
+    },
+    "factCheck": false
+  },
+  "expected_output_shape": {
+    "linkedin": {
+      "polished": {
+        "hook": "We cut a client's onboarding from 11 days to 14 hours. The demo lied to us first.",
+        "body": "Day 3, we showed them an agentic workflow running in 8 minutes flat. They wanted to ship that night.\n\nThe catch: we'd cached half the dataset for the demo. Without the cache, the real run took most of a day.\n\nWe spent the next week unwinding the cache assumption. Eval harness on the real distribution. Traffic shadowing. Fallback paths for the long tail.\n\nDemo-to-prod is the actual work. Modeling is the easy part.",
+        "hashtags": ["#aiengineering"],
+        "title": null,
+        "imagePrompt": "",
+        "imageUrl": ""
+      },
+      "faithful": {
+        "hook": "We shipped the agentic onboarding workflow. 11 days down to 14 hours.",
+        "body": "The catch nobody talks about: the demo we showed them on day 3 ran in 8 mins flat because we'd cached half the dataset. They were ready to ship that night.\n\nWe spent a week unwinding the cache assumption before we shipped for real.\n\nDemo-to-prod gap is the actual work. Modeling is the easy part.",
+        "hashtags": [],
+        "title": null,
+        "imagePrompt": "",
+        "imageUrl": ""
+      }
+    },
+    "x": {
+      "polished": {
+        "hook": "11 days to 14 hours on a client onboarding.",
+        "body": "Cut by an agentic workflow. The day-3 demo ran in 8 minutes because we'd cached half the dataset. We spent a week unwinding that before we shipped for real. Demo-to-prod is the work.",
+        "hashtags": [],
+        "title": null,
+        "imagePrompt": "",
+        "imageUrl": ""
+      },
+      "faithful": {
+        "hook": "11 days to 14 hours. shipped the agentic onboarding for a client.",
+        "body": "the day-3 demo ran in 8 mins because we'd cached half the dataset. they wanted to ship that night. spent a week unwinding the cache. demo-to-prod is the actual work.",
+        "hashtags": [],
+        "title": null,
+        "imagePrompt": "",
+        "imageUrl": ""
+      }
+    },
+    "reddit": {
+      "polished": {
+        "hook": "Demo ran in 8 minutes because we'd cached half the dataset. The real run took a week to figure out.",
+        "body": "We were brought in to shorten a client's onboarding workflow from 11 days to something tolerable. We landed an agentic version that ran end-to-end in 14 hours.\n\nThe part that almost broke us: on day 3 we showed them a working demo that finished in 8 minutes flat. They wanted to ship that night. We'd cached half the dataset to make the demo fast. The cache made the prompt look correct on data it had already seen.\n\nThe next week was unwinding that assumption. Eval harness on real distributions. Traffic shadowing against the legacy path. Fallback for the long tail. Boring plumbing, mostly.\n\nThe modeling work was a couple of days. The demo-to-prod gap was the actual engagement.",
+        "hashtags": [],
+        "title": "Demo ran in 8 minutes because we'd cached half the dataset. The real run took a week to figure out.",
+        "imagePrompt": "",
+        "imageUrl": ""
+      },
+      "faithful": {
+        "hook": "shipped an agentic onboarding workflow for a client. 11 days to 14 hours. the demo lied to us first.",
+        "body": "the demo we showed them on day 3 ran in 8 mins flat because we'd cached half the dataset. they were ready to ship that night.\n\nspent a week unwinding the cache assumption before we shipped for real.\n\ndemo-to-prod gap is the actual work. modeling is the easy part.",
+        "hashtags": [],
+        "title": "shipped an agentic onboarding workflow for a client. 11 days to 14 hours. the demo lied to us first.",
+        "imagePrompt": "",
+        "imageUrl": ""
+      }
+    },
+    "signals": []
+  }
+}
