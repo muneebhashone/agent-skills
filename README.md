@@ -40,6 +40,7 @@ cp -r agent-skills/skills/auren-rewrite ~/.claude/skills/
 | Skill | Description |
 | --- | --- |
 | [codex-imagegen](./skills/codex-imagegen) | Generate or edit images via the Codex CLI's built-in image generation (gpt-image-2). Supports text-to-image and image-to-image workflows. |
+| [md-to-pdf](./skills/md-to-pdf) | Convert Markdown (single file, ZIP, or folder) into a typographically polished PDF — clickable TOC, cover page, vendored Mermaid diagrams, syntax highlighting, in-PDF anchor links. Questions-based page/cover config; no CDN dependency. |
 | [auren-research-strategy](./skills/auren-research-strategy) | Plan a week of social-media content: research signals (last 7 days), feedback analysis on prior posts, brief suggestion, and a slot-by-slot WeekPlan. |
 | [auren-content-pipeline](./skills/auren-content-pipeline) | Render one planned slot into a polished post: writer → hook critic → polish → sanitize → rationale with citations. |
 | [auren-rewrite](./skills/auren-rewrite) | Rewrite a raw user dump into six variants — LinkedIn / X / Reddit × polished (persona voice) / faithful (user's own voice). Optional fact-check pre-step. |
@@ -60,6 +61,11 @@ agent-skills/
 ├── skills/                         # skills.sh auto-discovery root
 │   ├── codex-imagegen/
 │   │   └── SKILL.md
+│   ├── md-to-pdf/
+│   │   ├── SKILL.md
+│   │   ├── references/             # progressive disclosure
+│   │   ├── scripts/                # Node converter + vendored Mermaid, tests
+│   │   └── examples/
 │   ├── auren-research-strategy/
 │   │   ├── SKILL.md
 │   │   ├── references/             # progressive disclosure
