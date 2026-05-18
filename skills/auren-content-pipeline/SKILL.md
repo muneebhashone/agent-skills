@@ -1,6 +1,6 @@
 ---
 name: auren-content-pipeline
-description: Turn ONE planned content slot into a polished social-media post (LinkedIn / X / Reddit) with alternate hooks and an explainable rationale. Runs five sub-steps per slot: writer (in persona voice) → hook critic (2 alternates) → polish (length + AI-tell cleanup) → deterministic sanitizer (strip em/en dashes, strip Reddit inline markdown) → rationale + citations. Use when the user has a slot spec (persona, platform, content_type, theme, signals) and wants a finished post. Pair with auren-research-strategy upstream when planning a whole week; use standalone when the user already has a single brief in hand.
+description: "Turn ONE planned content slot into a polished social-media post (LinkedIn / X / Reddit) with alternate hooks and an explainable rationale. Runs five sub-steps per slot: writer (in persona voice) → hook critic (2 alternates) → polish (length + AI-tell cleanup) → deterministic sanitizer (strip em/en dashes, strip Reddit inline markdown) → rationale + citations. Use when the user has a slot spec (persona, platform, content_type, theme, signals) and wants a finished post. Pair with auren-research-strategy upstream when planning a whole week; use standalone when the user already has a single brief in hand."
 ---
 
 # auren-content-pipeline
