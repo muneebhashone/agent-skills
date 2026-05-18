@@ -24,3 +24,21 @@ test("disabled → empty string", () => {
 test("no headings → empty string", () => {
   assert.equal(buildToc("<article id='x'></article>", { enabled: true, depth: 3 }), "");
 });
+
+test("decodes HTML entities in heading text (e.g. &#x26; → &amp;)", () => {
+  const bodyAmp = `<article id="d">
+<h1 id="d--a">Tools &#x26; Tactics</h1>
+<h2 id="d--b">A &amp; B</h2>
+<h2 id="d--c">5 &lt; 6 &gt; 4</h2>
+<h2 id="d--d">It&#39;s &quot;fine&quot;</h2>
+</article>`;
+  const toc = buildToc(bodyAmp, { enabled: true, depth: 3 });
+  // Re-escaped once, not double-escaped:
+  assert.match(toc, />Tools &amp; Tactics</);
+  assert.match(toc, />A &amp; B</);
+  assert.match(toc, />5 &lt; 6 &gt; 4</);
+  assert.match(toc, />It's "fine"</);
+  // Must not contain the raw numeric/named entity leaking through:
+  assert.doesNotMatch(toc, /&amp;#x26;/);
+  assert.doesNotMatch(toc, /&amp;amp;/);
+});

@@ -12,7 +12,12 @@ export function buildToc(bodyHtml, toc) {
       .replace(/<a\b[^>]*class="anchor"[^>]*>[\s\S]*?<\/a>/gi, "")
       .replace(/<[^>]+>/g, "")
       .replace(/\s+/g, " ")
-      .trim();
+      .trim()
+      .replace(/&(?:#x([0-9a-f]+)|#([0-9]+)|(amp|lt|gt|quot|apos|nbsp));/gi, (_, hex, dec, named) => {
+        if (hex) return String.fromCodePoint(parseInt(hex, 16));
+        if (dec) return String.fromCodePoint(parseInt(dec, 10));
+        return { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " }[named.toLowerCase()];
+      });
     if (text) items.push({ level, id, text });
   }
   if (!items.length) return "";
