@@ -19,3 +19,15 @@ test("title is html-escaped", () => {
   const html = buildHtml({ title: "<x>", body: "", cfg });
   assert.match(html, /<title>&lt;x&gt;<\/title>/);
 });
+test("cover precedes toc precedes body", () => {
+  const cfg2 = { pageSize: "A4", margins: { top: 0, right: 0, bottom: 0, left: 0 },
+    mermaid: false, toc: { enabled: true, depth: 2 },
+    cover: { enabled: true, title: "Doc", author: "Me" } };
+  const body = '<article id="d"><h1 id="d--a">A</h1><h2 id="d--b">B</h2></article>';
+  const html = buildHtml({ title: "Doc", body, cfg: cfg2, coverFallback: "Doc" });
+  const iCover = html.indexOf('class="cover"');
+  const iToc = html.indexOf('class="toc"');
+  const iBody = html.indexOf('<article id="d"');
+  assert.ok(iCover > -1 && iToc > -1 && iBody > -1);
+  assert.ok(iCover < iToc && iToc < iBody);
+});

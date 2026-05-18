@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { printCss } from "./printCss.mjs";
+import { buildCover } from "./coverPage.mjs";
+import { buildToc } from "./toc.mjs";
 
 const require = createRequire(import.meta.url);
 const MERMAID_SRC = readFileSync(require.resolve("mermaid/dist/mermaid.min.js"), "utf8");
@@ -99,9 +101,12 @@ window.__mermaidReady = false;
 </script>`;
 }
 
-export function buildHtml({ title, body, cfg }) {
+export function buildHtml({ title, body, cfg, coverFallback }) {
   const safeTitle = title.replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
   const mermaidMarkup = mermaidMarkupFor(cfg);
+  const cover = buildCover(cfg.cover, coverFallback);
+  const toc = buildToc(body, cfg.toc);
+  const docBody = `${cover}\n${toc}\n${body}`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -111,7 +116,7 @@ ${FONT_LINK}
 <style>${printCss(cfg)}</style>
 </head>
 <body>
-${body}
+${docBody}
 ${mermaidMarkup}
 </body>
 </html>`;
