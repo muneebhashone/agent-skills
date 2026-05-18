@@ -19,9 +19,12 @@ typographically polished PDF. The engine builds a clickable table of contents,
 an optional cover page, renders Mermaid fenced diagrams (fit-to-page), applies
 Shiki syntax highlighting to fenced code, rewrites internal `.md` and anchor
 links into working in-PDF links, and inlines referenced images. Bundle inputs
-run through hardened caps (size / entry-count / zip-slip). The PDF engine is
-vendored in `scripts/` — no global install, no network beyond a one-time
-`npm` dependency install.
+run through hardened caps (size / entry-count / zip-slip). The PDF engine and
+Mermaid are vendored in `scripts/` (no CDN) — no global install. The only
+render-time network use is the web-font stylesheet/files (Inter Tight, Source
+Serif 4, JetBrains Mono) from Google Fonts; offline or on a flaky network this
+degrades gracefully to bundled fallback stacks (Georgia-class serif, system-ui
+sans, monospace) so a valid PDF still renders — only the typeface changes.
 
 ## When to use
 

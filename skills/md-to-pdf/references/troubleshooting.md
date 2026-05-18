@@ -19,7 +19,8 @@ actionable error. Fix, in order of preference:
 
 ## 2. First run is slow
 
-The skill is self-contained but its `scripts/` deps install once on bootstrap.
+The PDF engine and Mermaid are vendored, but the `scripts/` deps install once
+on bootstrap.
 If the first invocation is slow or errors with a missing module, run a one-time
 install in the skill's scripts dir:
 
@@ -82,6 +83,18 @@ works inside the single PDF. Links to a `.md` file that is **not** part of the
 converted bundle cannot resolve to an anchor; their visible link text is
 rewritten from `.md` to `.pdf`. If a user reports a "dead" internal link, check
 that the target document was included in the input bundle/dir.
+
+## 9. Fonts look different / render is slow on a poor network
+
+The three typefaces (Inter Tight, Source Serif 4, JetBrains Mono) are fetched
+from Google Fonts (`fonts.googleapis.com` / `fonts.gstatic.com`) at render time
+— the only render-time network call (Mermaid and the JS engine are vendored, no
+CDN). Offline or on a flaky network the renderer falls back to the bundled
+local stacks (Georgia-class serif, system-ui sans, monospace), so the PDF still
+renders and exits 0 — only the typeface changes, not the layout. A stalled font
+request on a very slow network can also delay each render toward the page
+timeout. This is cosmetic, not an error. For guaranteed-identical or fully
+offline output, a future option is to self-host the fonts in `scripts/`.
 
 ## Quick diagnostic checklist
 
