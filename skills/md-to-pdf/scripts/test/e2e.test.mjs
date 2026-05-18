@@ -49,17 +49,16 @@ function assertValidPdf(path, minBytes) {
   return buf.length;
 }
 
-function hasPdfinfo() {
-  try {
-    execFileSync("pdfinfo", ["-v"], { stdio: "ignore" });
-    return true;
-  } catch {
-    return false;
-  }
-}
-
+// Page count via the optional `pdfinfo` binary. Returns the page count as a
+// number, or null if pdfinfo is unavailable (callers fall back to a
+// calibrated size floor instead of failing on a missing optional binary).
 function pdfPageCount(path) {
-  const info = execFileSync("pdfinfo", [path], { encoding: "utf8" });
+  let info;
+  try {
+    info = execFileSync("pdfinfo", [path], { encoding: "utf8" });
+  } catch {
+    return null;
+  }
   const m = info.match(/Pages:\s*(\d+)/);
   assert.ok(m, "pdfinfo reports a Pages count");
   return Number(m[1]);
@@ -76,9 +75,22 @@ test(
       [CLI, join(FIXTURES, "simple.md"), "--out", out],
       { timeout: 60000 }
     );
-    const size = assertValidPdf(out, 3000);
+    // Content-aware: prefer pdfinfo page count (a blank/body-dropped render
+    // collapses simple.md's H1 + multiple H2 + cover + TOC down to 1 page);
+    // fall back to a calibrated size floor well above the ~5KB empty-body
+    // degenerate (real output observed ~232KB).
+    const size = assertValidPdf(out, 40000);
+    const pages = pdfPageCount(out);
+    if (pages !== null) {
+      assert.ok(
+        pages >= 2,
+        `simple.md (H1 + multiple H2 + cover + TOC) renders >= 2 pages (got ${pages})`
+      );
+    } else {
+      console.log("pdfinfo not available - relying on calibrated size floor");
+    }
     console.log(
-      `e2e single-file: pdf=${size}B stdout=${JSON.stringify(stdout.trim())} stderr=${JSON.stringify(stderr.trim())}`
+      `e2e single-file: pdf=${size}B pages=${pages ?? "unknown (pdfinfo unavailable)"} stdout=${JSON.stringify(stdout.trim())} stderr=${JSON.stringify(stderr.trim())}`
     );
   }
 );
@@ -94,9 +106,22 @@ test(
       [CLI, join(FIXTURES, "mermaid-large.md"), "--out", out],
       { timeout: 60000 }
     );
-    const size = assertValidPdf(out, 5000);
+    // Content-aware: mermaid-large.md is multi-page (3 diagrams + cover +
+    // TOC); a blank/body-dropped render collapses to 1-2 pages. Fall back to
+    // a calibrated size floor (real output observed ~163KB) far above the
+    // ~5KB empty-body degenerate.
+    const size = assertValidPdf(out, 40000);
+    const pages = pdfPageCount(out);
+    if (pages !== null) {
+      assert.ok(
+        pages >= 3,
+        `mermaid-large.md (3 diagrams + cover + TOC) renders >= 3 pages (got ${pages})`
+      );
+    } else {
+      console.log("pdfinfo not available - relying on calibrated size floor");
+    }
     console.log(
-      `e2e mermaid: pdf=${size}B stdout=${JSON.stringify(stdout.trim())} stderr=${JSON.stringify(stderr.trim())}`
+      `e2e mermaid: pdf=${size}B pages=${pages ?? "unknown (pdfinfo unavailable)"} stdout=${JSON.stringify(stdout.trim())} stderr=${JSON.stringify(stderr.trim())}`
     );
   }
 );
@@ -131,9 +156,8 @@ test(
     });
     const size = assertValidPdf(out, 5000);
 
-    let pages = "unknown (pdfinfo unavailable)";
-    if (hasPdfinfo()) {
-      pages = pdfPageCount(out);
+    const pages = pdfPageCount(out);
+    if (pages !== null) {
       assert.ok(
         pages >= 2,
         `multi-file bundle with cover+toc has >= 2 pages (got ${pages})`
@@ -142,7 +166,7 @@ test(
       console.log("pdfinfo not available - skipping Pages assertion");
     }
     console.log(
-      `e2e zip-bundle: pdf=${size}B pages=${pages} stdout=${JSON.stringify(stdout.trim())} stderr=${JSON.stringify(stderr.trim())}`
+      `e2e zip-bundle: pdf=${size}B pages=${pages ?? "unknown (pdfinfo unavailable)"} stdout=${JSON.stringify(stdout.trim())} stderr=${JSON.stringify(stderr.trim())}`
     );
 
     // Sanity: we never wrote into the repo.
